@@ -36,9 +36,9 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
   </div>
 </header>
 <sc-if value="{{ mobile }}" hint-placeholder-val="{{ true }}">
-  <nav style="position:fixed;left:0;right:0;bottom:0;z-index:30;background:#C8102E;box-shadow:0 -2px 14px rgba(0,0,0,0.2);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:grid;gap:4px;grid-template-columns:repeat(6,minmax(0,1fr))">
-    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
-      <button onClick="{{ n.onClick }}" style="border:0;cursor:pointer;min-height:50px;border-radius:3px;padding:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:700;font-size:14px;letter-spacing:0.06em;text-transform:uppercase;background:{{ n.mbg }};color:{{ n.mfg }}">{{ n.short }}</button>
+  <nav style="position:fixed;left:0;right:0;bottom:0;z-index:30;background:#C8102E;box-shadow:0 -2px 14px rgba(0,0,0,0.2);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:grid;gap:4px;grid-template-columns:repeat(7,minmax(0,1fr))">
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
+      <button onClick="{{ n.onClick }}" style="border:0;cursor:pointer;min-height:50px;border-radius:3px;padding:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:700;font-size:13px;letter-spacing:0.02em;text-transform:uppercase;background:{{ n.mbg }};color:{{ n.mfg }}">{{ n.short }}</button>
     </sc-for>
   </nav>
 </sc-if>
