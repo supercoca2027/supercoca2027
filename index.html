@@ -377,31 +377,81 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
 
 <sc-if value="{{ isSorteio }}" hint-placeholder-val="{{ false }}">
   <section style="min-height:clamp(240px,38vh,420px);border-bottom:6px solid #C8102E;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0.25),rgba(0,0,0,0.82)),url(fotos/torcida.jpg) center/cover">
-    <div style="width:100%;max-width:1240px;margin:0 auto;padding:40px 20px;display:flex;flex-direction:column;gap:12px"><div style="width:56px;height:5px;background:#C8102E"></div><h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(44px,9vw,88px);line-height:0.9;text-transform:uppercase">Simulador de sorteio</h1><p style="margin:0;font-size:16px;line-height:1.5;max-width:560px;color:rgba(255,255,255,0.88)">Cada toque sorteia um pote: um jogador para cada time. Só uma simulação, não vale como sorteio oficial.</p></div>
+    <div style="width:100%;max-width:1240px;margin:0 auto;padding:40px 20px;display:flex;flex-direction:column;gap:12px"><div style="width:56px;height:5px;background:#C8102E"></div><h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(44px,9vw,88px);line-height:0.9;text-transform:uppercase">Simulador da competição</h1><p style="margin:0;font-size:16px;line-height:1.5;max-width:560px;color:rgba(255,255,255,0.88)">Toque num jogo, marque quem fez os gols e veja a tabela mudar. É só simulação: fica salvo apenas no seu celular e não altera o site oficial.</p></div>
   </section>
-  <div style="position:sticky;top:0;z-index:20;background:#111;color:#fff;border-bottom:1px solid rgba(255,255,255,0.12)">
-    <div style="max-width:1240px;margin:0 auto;padding:12px 16px;display:flex;gap:10px;align-items:center">
-      <button onClick="{{ doDraw }}" disabled="{{ drawDone }}" style="flex:1;min-height:54px;border:none;border-radius:2px;background:{{ drawBg }};color:{{ drawFg }};font-family:'Barlow Condensed';font-weight:800;font-size:22px;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer">{{ drawLabel }}</button>
-      <button onClick="{{ drawAll }}" style="min-height:54px;padding:0 16px;border:none;border-radius:2px;background:#F2C94C;color:#111;font-family:'Barlow Condensed';font-weight:800;font-size:17px;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer">Sortear tudo</button>
-      <button onClick="{{ resetDraw }}" style="min-height:54px;padding:0 18px;border:1px solid rgba(255,255,255,0.35);border-radius:2px;background:transparent;color:#fff;font-family:'Barlow Condensed';font-weight:700;font-size:17px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">Reiniciar</button>
-    </div>
-    <div style="max-width:1240px;margin:0 auto;padding:0 16px 12px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
-      <sc-for list="{{ drawSteps }}" as="d" hint-placeholder-count="7"><span style="height:26px;display:grid;place-items:center;border-radius:2px;font-family:'Barlow Condensed';font-weight:700;font-size:13px;background:{{ d.bg }};color:{{ d.fg }}">{{ d.label }}</span></sc-for>
-    </div>
-  </div>
-  <section style="max-width:1240px;margin:0 auto;padding:24px 16px clamp(48px,8vw,88px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px">
-    <sc-for list="{{ drawTeams }}" as="t" hint-placeholder-count="7">
-      <div style="background:#fff;border:1px solid #E3E0DA;border-radius:2px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#111;color:#fff;border-bottom:4px solid {{ t.color }}"><span style="width:14px;height:14px;border-radius:50%;background:{{ t.color }}"></span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:21px;text-transform:uppercase">{{ t.name }}</span></div>
-        <sc-for list="{{ t.slots }}" as="s" hint-placeholder-count="7">
-          <div style="display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:center;padding:0 16px;min-height:44px;border-bottom:1px solid #F0EEEA;background:{{ s.rowBg }}">
-            <span style="height:24px;display:grid;place-items:center;border-radius:2px;font-family:'Barlow Condensed';font-weight:700;font-size:13px;background:{{ s.bg }};color:{{ s.fg }}">{{ s.label }}</span>
-            <span style="font-weight:600;font-size:16px;color:{{ s.nc }}">{{ s.name }}</span>
+  <div style="max-width:1240px;margin:0 auto;padding:20px 16px clamp(48px,8vw,88px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase">{{ simPlayed }}</span>
+        <button onClick="{{ simReset }}" style="min-height:44px;padding:0 16px;border:1px solid #111;border-radius:2px;background:transparent;color:#111;font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">Zerar simulação</button>
+      </div>
+      <div style="background:#fff;border:1px solid #E3E0DA;border-radius:2px;overflow:hidden">
+        <div style="display:grid;grid-template-columns:{{ tCols }};gap:4px;padding:10px 10px;background:#C8102E;color:#fff;font-family:'Barlow Condensed';font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-align:center">
+          <span>#</span><span style="text-align:left">Time</span><span>J</span><span>V</span><span>E</span><span>D</span><sc-if value="{{ desktop }}" hint-placeholder-val="{{ false }}"><span>GP</span><span>GC</span></sc-if><span>SG</span><span>PTS</span>
+        </div>
+        <sc-for list="{{ simTable }}" as="r" hint-placeholder-count="7">
+          <div style="display:grid;grid-template-columns:{{ tCols }};gap:4px;padding:8px 10px;min-height:48px;align-items:center;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;border-top:1px solid #EFEDE8">
+            <span style="justify-self:center;width:26px;height:26px;border-radius:2px;display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:700;font-size:16px;background:{{ r.posBg }};color:{{ r.posFg }}">{{ r.pos }}</span>
+            <span style="display:flex;align-items:center;gap:10px;text-align:left;min-width:0"><span style="width:12px;height:12px;flex-shrink:0;border:1.5px solid #111;background:{{ r.color }}"></span><span style="font-weight:600;font-size:15px">{{ r.name }}</span></span>
+            <span>{{ r.j }}</span><span>{{ r.v }}</span><span>{{ r.e }}</span><span>{{ r.d }}</span><sc-if value="{{ desktop }}" hint-placeholder-val="{{ false }}"><span>{{ r.gp }}</span><span>{{ r.gc }}</span></sc-if><span>{{ r.sgTxt }}</span>
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px">{{ r.pts }}</span>
           </div>
         </sc-for>
       </div>
-    </sc-for>
-  </section>
+      <div style="background:#fff;border:1px solid #E3E0DA;border-radius:2px;overflow:hidden">
+        <div style="padding:10px 14px;background:#111;color:#fff;font-family:'Barlow Condensed';font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">Artilharia simulada</div>
+        <sc-if value="{{ simNoScorers }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 14px;font-size:14px;color:#8A867E">Nenhum gol marcado ainda.</div></sc-if>
+        <sc-for list="{{ simScorers }}" as="p" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:32px minmax(0,1fr) 40px;gap:8px;padding:8px 14px;min-height:44px;align-items:center;border-top:1px solid #EFEDE8;font-size:15px">
+            <span style="width:26px;height:26px;border-radius:2px;display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:700;font-size:15px;background:{{ p.posBg }};color:#111">{{ p.pos }}</span>
+            <span style="display:flex;align-items:center;gap:8px;min-width:0"><span style="width:10px;height:10px;flex-shrink:0;border:1.5px solid #111;background:{{ p.color }}"></span><span style="font-weight:600">{{ p.name }}</span><span style="font-size:13px;color:#6B6862">{{ p.team }}</span></span>
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-align:right">{{ p.g }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <sc-for list="{{ simRounds }}" as="rd" hint-placeholder-count="7">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:3px solid #111;padding-bottom:6px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:22px;text-transform:uppercase">{{ rd.title }}</span><span style="font-size:13px;color:#6B6862">{{ rd.folga }}</span></div>
+          <sc-for list="{{ rd.games }}" as="m" hint-placeholder-count="3">
+            <div style="background:#fff;border:1px solid {{ m.border }};border-radius:2px;overflow:hidden">
+              <button onClick="{{ m.toggle }}" style="width:100%;display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:8px;align-items:center;padding:10px 12px;min-height:56px;border:none;background:transparent;cursor:pointer;font:inherit;color:#111">
+                <span style="display:flex;align-items:center;justify-content:flex-end;gap:8px;font-weight:600;font-size:15px;text-align:right">{{ m.hn }}<span style="width:12px;height:12px;flex-shrink:0;border:1.5px solid #111;background:{{ m.hc }}"></span></span>
+                <span style="height:34px;display:grid;place-items:center;border-radius:2px;font-family:'Barlow Condensed';font-weight:800;font-size:22px;background:{{ m.scoreBg }};color:{{ m.scoreFg }}">{{ m.score }}</span>
+                <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-align:left"><span style="width:12px;height:12px;flex-shrink:0;border:1.5px solid #111;background:{{ m.ac }}"></span>{{ m.an }}</span>
+              </button>
+              <sc-if value="{{ m.hasPenTxt }}" hint-placeholder-val="{{ false }}"><div style="padding:0 12px 10px;text-align:center;font-size:13px;font-weight:600;color:#9C7A12">{{ m.penTxt }}</div></sc-if>
+              <sc-if value="{{ m.open }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #EFEDE8;padding:12px;display:flex;flex-direction:column;gap:12px;background:#FAF9F6">
+                  <span style="font-size:13px;color:#6B6862">Toque em quem fez o gol</span>
+                  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+                    <div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{ m.hp }}" as="pl" hint-placeholder-count="7"><button onClick="{{ pl.add }}" style="min-height:44px;padding:0 10px;border:1px solid #D8D4CC;border-left:4px solid {{ m.hc }};border-radius:2px;background:#fff;color:#111;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer">{{ pl.n }}</button></sc-for></div>
+                    <div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{ m.ap }}" as="pl" hint-placeholder-count="7"><button onClick="{{ pl.add }}" style="min-height:44px;padding:0 10px;border:1px solid #D8D4CC;border-left:4px solid {{ m.ac }};border-radius:2px;background:#fff;color:#111;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer">{{ pl.n }}</button></sc-for></div>
+                  </div>
+                  <sc-if value="{{ m.pen }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#6B6862">Quem venceu nos pênaltis?</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button onClick="{{ m.penH }}" style="min-height:44px;border:1px solid #111;border-radius:2px;background:{{ m.penHBg }};color:{{ m.penHFg }};font:inherit;font-weight:600;font-size:15px;cursor:pointer">{{ m.hn }}</button><button onClick="{{ m.penA }}" style="min-height:44px;border:1px solid #111;border-radius:2px;background:{{ m.penABg }};color:{{ m.penAFg }};font:inherit;font-weight:600;font-size:15px;cursor:pointer">{{ m.an }}</button></div></div>
+                  </sc-if>
+                  <sc-if value="{{ m.hasGoals }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-wrap:wrap;gap:6px">
+                      <sc-for list="{{ m.goals }}" as="g" hint-placeholder-count="2"><button onClick="{{ g.del }}" style="min-height:36px;padding:0 10px;display:flex;align-items:center;gap:6px;border:none;border-radius:2px;background:#111;color:#fff;font:inherit;font-size:14px;cursor:pointer"><span style="width:8px;height:8px;border:1px solid #fff;background:{{ g.color }}"></span>{{ g.n }}<span style="opacity:0.6">✕</span></button></sc-for>
+                    </div>
+                  </sc-if>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <sc-if value="{{ m.showMark }}" hint-placeholder-val="{{ false }}"><button onClick="{{ m.markOn }}" style="min-height:44px;padding:0 14px;border:none;border-radius:2px;background:#C8102E;color:#fff;font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer">Terminou 0 × 0</button></sc-if>
+                    <sc-if value="{{ m.showClear }}" hint-placeholder-val="{{ false }}"><button onClick="{{ m.clear }}" style="min-height:44px;padding:0 14px;border:1px solid #111;border-radius:2px;background:transparent;color:#111;font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer">Limpar jogo</button></sc-if>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+      <sc-if value="{{ simChamp }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:22px 20px;background:#111;color:#fff;border-top:6px solid #C9A227;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center"><span style="font-family:'Barlow Condensed';font-weight:600;font-size:15px;letter-spacing:0.14em;text-transform:uppercase;color:#C9A227">Campeão da simulação</span><span style="display:flex;align-items:center;gap:12px;font-family:'Barlow Condensed';font-weight:800;font-size:40px;text-transform:uppercase;line-height:1"><span style="width:20px;height:20px;border:2px solid #fff;background:{{ simChampColor }}"></span>{{ simChampName }}</span></div>
+      </sc-if>
+    </div>
+  </div>
 </sc-if>
 
 <sc-if value="{{ isRegras }}" hint-placeholder-val="{{ false }}">
@@ -565,18 +615,18 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
 <script type="text/x-dc" data-dc-script data-props="{&quot;preSorteio&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
 const RED='#C8102E',GOLD='#C9A227',GOLDTXT='#9C7A12',BLACK='#111111',WHITE='#FFFFFF';
 const TEAMS={
-  BRA:{name:'Branja FC',color:'#161616',p:['André','Murilo','Toledo','Bruno','Krieger','Jehad','Jaco']},
-  REG:{name:'Reggae FC',color:'#FFFFFF',p:['Rodi','Conceição','Guarda','Fuentes','Pitt','Rigo','Sucasas']},
-  GRU:{name:'Clientes Gruta Azul',color:'#2f6fe0',p:['Ph','Borba','Guiga','Ph Laba','Terra','Krupp','Igor']},
-  IDV:{name:'Independiente Del Verde',color:'#1f9d55',p:['Iepsen','Toninho','Rey','Luzes','Levin','JG','Vini Petter']},
-  ELD:{name:'Estudiantes',color:'#D6121F',p:['Echer','Trindade','Fred Tyska','Lunardi','Pedrinho','Cauã','Igna']},
-  CDP:{name:'Casa das Primas FC',color:'#F2C94C',p:['Bezinho','Bebeto','Machaus','Taddielo','Schi','Meira','Jordan']},
-  CIM:{name:'Cimirrini Bananini',color:'#8a5cf0',p:['Martin','Gabi Costa','Jonas','Lubi','Cebola','Perneta','A definir']},
+  BRA:{name:'Preto',color:'#161616',p:['Holz','Trindade','Rey','Lunardi','Meirinho','Krupp','Sucassas']},
+  REG:{name:'Branco',color:'#FFFFFF',p:['Ph','Fred Tyska','Ph Laba','Rigo','Terra','Schi','Vini Petter']},
+  GRU:{name:'Azul',color:'#2f6fe0',p:['Rabiot','Murilo','Guiga','Dudu Luzes','Pedrinho','Fimous','Cacique']},
+  IDV:{name:'Verde',color:'#1f9d55',p:['Martin','Bebeto','Jonas','Jorge','Pitt','Meira','Jordan']},
+  ELD:{name:'Vermelho',color:'#D6121F',p:['Rodi','Toninho','Levin','Enrico Fuentes','Luís','Perneta','Igna']},
+  CDP:{name:'Amarelo',color:'#F2C94C',p:['Pepê','Conceição','Guarda','Bruno','Cebola','Rafa','Kopper']},
+  CIM:{name:'Laranja',color:'#F07A1A',p:['André','Borba','Pi Guerra','Lubi','Krieger','Enrico','Igor']},
 };
 const POTES=[
   ['Pote 1','Craques',[['Pepê','MEIA'],['Martin','MEIA'],['Ph','MEIA'],['Rabiot','ATA'],['Holz','ATA'],['André','ZAG'],['Rodi','ALA']]],
-  ['Pote 2','',[['Conceição','MEIA'],['Gabi Costa','MEIA'],['Toninho','ALA'],['Trindade','MEIA'],['Bebeto','ATA'],['Borba','ATA'],['Murilo','ZAG']]],
-  ['Pote 3','',[['Guarda','ZAG'],['Levin','ATA'],['Fred Tyska','ALA'],['Rey','ALA'],['Jonas','ZAG'],['Pi Guerra','MEIA'],['Ph Laba','ALA']]],
+  ['Pote 2','',[['Conceição','MEIA'],['Fred Tyska','ALA'],['Toninho','ALA'],['Trindade','MEIA'],['Bebeto','ATA'],['Borba','ATA'],['Murilo','ZAG']]],
+  ['Pote 3','',[['Guarda','ZAG'],['Levin','ATA'],['Guiga','MEIA'],['Rey','ALA'],['Jonas','ZAG'],['Pi Guerra','MEIA'],['Ph Laba','ALA']]],
   ['Pote 4','',[['Jorge','ATA'],['Lunardi','ATA'],['Dudu Luzes','MEIA'],['Enrico Fuentes','ZAG'],['Bruno','ALA'],['Lubi','ALA'],['Rigo','ZAG']]],
   ['Pote 5','',[['Terra','ZAG'],['Meirinho','ALA'],['Pedrinho','ZAG'],['Cebola','ALA'],['Krieger','ATA'],['Luís','ALA'],['Pitt','ATA']]],
   ['Pote 6','Bagres',[['Schi','ALA'],['Krupp','ZAG'],['Perneta','ALA'],['Meira','ZAG'],['Rafa','ALA'],['Fimous','ALA'],['Enrico','ZAG']]],
@@ -602,7 +652,7 @@ const tally=gs=>{const c={};gs.forEach(g=>c[g.n]=(c[g.n]||0)+1);return Object.en
 class Component extends DCLogic {
   state={page:'home',mobile:typeof window!=='undefined'?window.innerWidth<820:true,
     sc:(()=>{try{return JSON.parse(ls(KEY))||{}}catch(e){return {}}})(),
-    admin:false,pinOpen:false,email:'',pin:'',pinErr:false,pinErrTxt:'',logging:false,sync:'conectando',sumula:false,sel:null,draw:[]};
+    admin:false,pinOpen:false,email:'',pin:'',pinErr:false,pinErrTxt:'',logging:false,sync:'conectando',sumula:false,sel:null,simOpen:null,sim:(()=>{try{return JSON.parse(localStorage.getItem('sc27sim'))||{}}catch(e){return {}}})()};
   componentDidMount(){
     this._rs=()=>{const m=window.innerWidth<820;if(m!==this.state.mobile)this.setState({mobile:m});};
     this._hc=()=>{if(/admin/i.test(location.hash)){if(this.state.admin)this.setState({sumula:true});else this.setState({pinOpen:true});}};
@@ -621,27 +671,55 @@ class Component extends DCLogic {
   }
   componentWillUnmount(){this._dead=true;[this._off1,this._off2,this._ua].forEach(f=>f&&f());window.removeEventListener('resize',this._rs);window.removeEventListener('hashchange',this._hc);}
   go(p){this.setState({page:p});window.scrollTo({top:0});}
-  drawVals(potColor){
-    const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-    const d=this.state.draw,n=d.length,done=n>=POTES.length;
-    const tk=Object.keys(TEAMS);
-    return {drawDone:done,drawBg:done?'#333':RED,drawFg:done?'rgba(255,255,255,0.6)':WHITE,
-      drawLabel:done?'Sorteio completo':'Sortear '+POTES[n][0],
-      doDraw:()=>this.setState(s=>{if(s.draw.length>=POTES.length)return null;const a=POTES[s.draw.length][2].map(x=>x[0]);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return {draw:[...s.draw,a]};}),
-      drawAll:()=>this.setState({draw:POTES.map(p=>sh(p[2].map(x=>x[0])))}),
-      resetDraw:()=>this.setState({draw:[]}),
-      drawSteps:POTES.map((p,i)=>({label:i===6?'GOL':'P'+(i+1),bg:i<n?(i===n-1?RED:WHITE):'rgba(255,255,255,0.12)',fg:i<n?(i===n-1?WHITE:BLACK):'rgba(255,255,255,0.6)'})),
-      drawTeams:tk.map((k,t)=>({name:'Time '+(t+1),color:TEAMS[k].color,slots:POTES.map((p,i)=>{const got=i<n;const [bg,fg]=potColor(i);return {label:i===6?'GOL':'P'+(i+1),bg,fg,name:got?d[i][t]:'—',nc:got?BLACK:'#B5B1A8',rowBg:got&&i===n-1?'#FBF3D6':'transparent'};})}))};
+  simVals(){
+    const S=this.state.sim||{},open=this.state.simOpen;
+    const save=sim=>{this.setState({sim});try{localStorage.setItem('sc27sim',JSON.stringify(sim))}catch(e){}};
+    const upd=(id,fn)=>{const s0=this.state.sim||{};const cur=s0[id]||{g:[],on:false};save({...s0,[id]:fn({...cur,g:[...(cur.g||[])]})});};
+    const res=id=>{const x=S[id];if(!x||!x.on)return {done:false};const g=x.g||[];return {done:true,h:g.filter(q=>q.s==='h').length,a:g.filter(q=>q.s==='a').length,pw:x.pw||null};};
+    const {list,played}=this.standings(res);
+    const sm={};
+    const game=(id,hk,ak,hl,al,ko)=>{
+      const x=S[id]||{g:[],on:false},rr=res(id),ok=!!(hk&&ak),isOpen=ok&&open===id,H=hk?TEAMS[hk]:null,A=ak?TEAMS[ak]:null;
+      if(ok&&x.on)(x.g||[]).forEach(q=>{const k=(q.s==='h'?hk:ak)+'|'+q.n;sm[k]=(sm[k]||0)+1;});
+      const pl=(k,sd)=>TEAMS[k].p.map(n=>({n,add:()=>upd(id,c=>{c.g.push({s:sd,n});c.on=true;return c;})}));
+      const tie=ok&&rr.done&&rr.h===rr.a,pen=ko&&tie;
+      const win=!ok||!rr.done?null:rr.h!==rr.a?(rr.h>rr.a?hk:ak):pen&&rr.pw?(rr.pw==='h'?hk:ak):null;
+      return {win,v:{hn:H?H.name:hl,hc:H?H.color:'transparent',an:A?A.name:al,ac:A?A.color:'transparent',
+        score:ok&&rr.done?rr.h+' – '+rr.a:'×',scoreBg:ok&&rr.done?BLACK:'#EFEDE8',scoreFg:ok&&rr.done?WHITE:'#8A867E',
+        border:isOpen?'#111':ko?GOLD:'#E3E0DA',open:isOpen,toggle:()=>{if(ok)this.setState({simOpen:isOpen?null:id});},
+        hp:isOpen?pl(hk,'h'):[],ap:isOpen?pl(ak,'a'):[],hasGoals:(x.g||[]).length>0,
+        goals:(x.g||[]).map((q,j)=>({n:q.n,color:q.s==='h'?H.color:A.color,del:()=>upd(id,c=>{c.g.splice(j,1);return c;})})),
+        showMark:!x.on,showClear:!!x.on,markOn:()=>upd(id,c=>{c.on=true;return c;}),
+        clear:()=>{const s0={...(this.state.sim||{})};delete s0[id];save(s0);},
+        pen:isOpen&&pen,penH:()=>upd(id,c=>{c.pw='h';return c;}),penA:()=>upd(id,c=>{c.pw='a';return c;}),
+        penHBg:rr.pw==='h'?BLACK:WHITE,penHFg:rr.pw==='h'?WHITE:BLACK,penABg:rr.pw==='a'?BLACK:WHITE,penAFg:rr.pw==='a'?WHITE:BLACK,
+        penTxt:pen?(rr.pw?(rr.pw==='h'?H.name:A.name)+' vence nos pênaltis':'Empate: escolha quem venceu nos pênaltis'):'',hasPenTxt:pen}};
+    };
+    const simRounds=ROUNDS.map(r=>({title:'Rodada '+r.n,folga:'Folga: '+TEAMS[r.folga].name,
+      games:r.m.map((m,i)=>game('r'+r.n+'-'+i,m[1],m[2],'','',false).v)}));
+    const all=played===21,sd=i=>all?list[i].k:null;
+    const q1=game('qf1',sd(2),sd(5),'3º colocado','6º colocado',true),q2=game('qf2',sd(3),sd(4),'4º colocado','5º colocado',true);
+    const s1=game('sf1',sd(0),q2.win,'1º colocado','Vencedor QF2',true),s2=game('sf2',sd(1),q1.win,'2º colocado','Vencedor QF1',true);
+    const fi=game('final',s1.win,s2.win,'Vencedor SF1','Vencedor SF2',true);
+    const koNote=all?'':'Libera quando os 21 jogos estiverem simulados';
+    simRounds.push({title:'Quartas de final',folga:koNote,games:[q1.v,q2.v]},{title:'Semifinais',folga:'',games:[s1.v,s2.v]},{title:'Final',folga:'',games:[fi.v]});
+    const sc=Object.entries(sm).map(([k,g])=>{const [t,n]=k.split('|');return {name:n,team:TEAMS[t].name,color:TEAMS[t].color,g};}).sort((p,q)=>q.g-p.g||p.name.localeCompare(q.name));
+    sc.forEach((p,i)=>{p.pos=i>0&&sc[i-1].g===p.g?sc[i-1].pos:i+1;p.posBg=p.pos===1?GOLD:'#EFEDE8';});
+    return {simRounds,simPlayed:played+' de 21 jogos simulados',simScorers:sc.slice(0,7),simNoScorers:!sc.length,
+      simChamp:!!fi.win,simChampName:fi.win?TEAMS[fi.win].name:'',simChampColor:fi.win?TEAMS[fi.win].color:'transparent',
+      simReset:()=>{if(confirm('Zerar toda a simulação?'))save({});},
+      simTable:list.map((r,i)=>({...TEAMS[r.k],...r,pos:i+1,sgTxt:(r.sg>0?'+':'')+r.sg,posBg:i<2?RED:i<6?GOLD:'#E3E0DA',posFg:i<2?WHITE:i<6?BLACK:'#6B6862'}))};
   }
   upd(id,fn){const cur=this.state.sc[id]||{};const nx=fn({...cur,goals:[...(cur.goals||[])]});
     this.setState(s=>({sc:{...s.sc,[id]:nx}}));
     if(this.fx)this.fx.D.set(this.fx.D.ref(this.fx.db,'sumula/'+id),nx).catch(()=>{this.setState({sync:'erro'});alert('Não foi possível salvar. Confira a internet e se você está logado.');});}
   res(id){const s=this.state.sc[id]||{},g=s.goals||[],live=!!s.live,done=!!s.done,on=live||done;
     return {h:on?g.filter(x=>x.s==='h').length:null,a:on?g.filter(x=>x.s==='a').length:null,ph:s.ph??null,pa:s.pa??null,live,done,goals:g};}
-  standings(){
+  standings(res){
+    const R=res||(id=>this.res(id));
     const rows={};Object.keys(TEAMS).forEach(k=>rows[k]={k,j:0,v:0,e:0,d:0,gp:0,gc:0});
     const played=[];
-    GROUP.forEach(m=>{const r=this.res(m.id);if(!r.done)return;played.push({th:m.h,ta:m.a,gh:r.h,ga:r.a});
+    GROUP.forEach(m=>{const r=R(m.id);if(!r.done)return;played.push({th:m.h,ta:m.a,gh:r.h,ga:r.a});
       const H=rows[m.h],A=rows[m.a];H.j++;A.j++;H.gp+=r.h;H.gc+=r.a;A.gp+=r.a;A.gc+=r.h;
       if(r.h>r.a){H.v++;A.d++}else if(r.h<r.a){A.v++;H.d++}else{H.e++;A.e++}});
     const list0=Object.values(rows).map(r=>({...r,pts:r.v*3+r.e,sg:r.gp-r.gc}));
@@ -704,7 +782,7 @@ class Component extends DCLogic {
       matches:r.m.map((m,i)=>view('r'+r.n+'-'+i,m[0],this.side(m[1],''),this.side(m[2],'')))});
     const koRounds=[['Quartas de final',KO.slice(0,2)],['Semifinais',KO.slice(2,4)],['Final',KO.slice(4)]].map(([t,gs])=>({
       title:t,titleColor:GOLDTXT,border:GOLD,folga:'',matches:gs.map(g=>view(g.id,g.time,this.side(...g.h),this.side(...g.a),true))}));
-    const nav=[['home','Início','Início'],['potes','Potes','Potes'],['sorteio','Simulador','Sorteio'],['times','Times','Times'],['tabela','Classificação','Tabela'],['jogos','Jogos','Jogos'],['regras','Regulamento','Regras']]
+    const nav=[['home','Início','Início'],['potes','Potes','Potes'],['sorteio','Simulador','Simular'],['times','Times','Times'],['tabela','Classificação','Tabela'],['jogos','Jogos','Jogos'],['regras','Regulamento','Regras']]
       .map(([id,label,short])=>{const on=page===id;return {label,short,onClick:()=>this.go(id),line:on?WHITE:'transparent',op:on?1:0.82,mbg:on?WHITE:'transparent',mfg:on?RED:WHITE};});
     const potColor=i=>i===0?[GOLD,BLACK]:i===5?[BLACK,WHITE]:i===6?[RED,WHITE]:['#EFEDE8',BLACK];
     const scoreOf=(id,side)=>{const r=this.res(id);if(r.h==null)return '';const g=side==='h'?r.h:r.a,p=side==='h'?r.ph:r.pa;return p!=null&&r.h===r.a?g+' ('+p+')':String(g);};
@@ -745,7 +823,7 @@ class Component extends DCLogic {
       nav,mobile,desktop:!mobile,mainPad:mobile?'calc(62px + env(safe-area-inset-bottom))':'0px',
       tCols:mobile?'30px minmax(0,1fr) repeat(5,26px) 34px':'52px minmax(0,1fr) repeat(7,44px) 56px',
       goHome:()=>this.go('home'),goJogos:()=>this.go('jogos'),goRegras:()=>this.go('regras'),
-      isHome:page==='home',isPotes:page==='potes',isTimes:page==='times',isJogos:page==='jogos',isTabela:page==='tabela',isRegras:page==='regras',isSorteio:page==='sorteio',...this.drawVals(potColor),
+      isHome:page==='home',isPotes:page==='potes',isTimes:page==='times',isJogos:page==='jogos',isTabela:page==='tabela',isRegras:page==='regras',isSorteio:page==='sorteio',...(page==='sorteio'?this.simVals():{}),
       showSampleNote:this.props.preSorteio??false,
       champions:[['2023','Mão do Cacique FC','1ª ed.'],['2024','DM Tour FC','2ª ed.'],['2025','Lenardi FC','3ª ed.'],['2026','Independiente Del Verde','4ª ed.'],['2027',champ?TEAMS[champ].name:'A disputar','5ª ed.']]
         .map((c,i)=>({year:c[0],team:c[1],ed:c[2],bg:i===4?RED:i===3?'#F6E7B0':'transparent',yc:i===4?WHITE:i===3?BLACK:RED,tc:i===4?WHITE:BLACK,ec:i===4?'rgba(255,255,255,0.85)':'#6B6862'})),
