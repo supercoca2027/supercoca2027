@@ -1017,7 +1017,8 @@ class Component extends DCLogic {
       const PN=Object.fromEntries(POTES.flatMap((p,i)=>p[2].map(x=>[x[0],i])));
       const out=PL.filter(p=>!p.gk).map(p=>({...p,sc:(p.avg-6)*3+p.g*0.35+p.a*0.3+p.d*0.05+tb[p.k]*0.7+p.kog*0.5+hs(seed+'bo'+p.n)*1.2})).sort((p,q)=>q.sc-p.sc);
       const best=out[0],rev=out.find(p=>PN[p.n]>=4&&PN[p.n]<6),top=sc[0];
-      const worst=out.filter(p=>PN[p.n]<=3).map(p=>({...p,dis:(Math.max(...(ATR[p.n]||[75]))-80)*0.4+(3-PN[p.n])*0.8-(p.avg-6)*3.5-p.g*0.3-tb[p.k]*0.4-hs(seed+'bg'+p.n)})).sort((p,q)=>q.dis-p.dis)[0];
+      const semiT=[sd(0),sd(1),q1.win,q2.win],grpOut=list[6].k;
+      const worst=out.filter(p=>PN[p.n]<=3&&!semiT.includes(p.k)).map(p=>({...p,dis:(p.k===grpOut?2.5:0)+(Math.max(...(ATR[p.n]||[75]))-80)*0.4+(3-PN[p.n])*0.8-(p.avg-6)*3.5-p.g*0.3-tb[p.k]*0.4-hs(seed+'bg'+p.n)})).sort((p,q)=>q.dis-p.dis)[0];
       const gk=Object.keys(TEAMS).map(k=>({k,n:TEAMS[k].p[6],r:(ga[k]||0)/Math.max(1,gp[k]||1),ga:ga[k]||0,gp:gp[k]||0,av:PS[TEAMS[k].p[6]]?PS[TEAMS[k].p[6]].sum/PS[TEAMS[k].p[6]].j:0})).sort((p,q)=>p.r-q.r||q.av-p.av)[0];
       const ex=p=>'Nota '+p.avg.toFixed(1)+' · '+p.g+' gols · '+p.a+' assist.';
       const A=(title,sub,n,k,extra,bg,fg)=>({title,sub,n,team:TEAMS[k].name,color:TEAMS[k].color,extra,bg,fg});
