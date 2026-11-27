@@ -108,9 +108,10 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px">
         <div style="background:#F2C94C;color:#111;border-radius:2px;padding:24px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1;text-transform:uppercase">Troféu SuperCoca</span><span style="font-size:15px;font-weight:500;color:rgba(17,17,17,0.78)">Time campeão</span></div>
-        <div style="background:#C8102E;border-radius:2px;padding:24px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1;text-transform:uppercase">Cocástico</span><span style="font-size:15px;font-weight:500;color:rgba(255,255,255,0.88)">Melhor jogador</span></div>
+        <div style="background:#0A0A0A;border:1.5px solid #C9A227;border-radius:2px;padding:24px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1;text-transform:uppercase;color:#F2C94C">Bola de Ouro</span><span style="font-size:15px;font-weight:500;color:rgba(255,255,255,0.88)">Melhor jogador</span></div>
+        <div style="background:#C8102E;border-radius:2px;padding:24px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1;text-transform:uppercase">Cocástico</span><span style="font-size:15px;font-weight:500;color:rgba(255,255,255,0.88)">Revelação do torneio</span></div>
         <div style="background:#fff;color:#111;border-radius:2px;padding:24px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1;text-transform:uppercase">Luva de Ouro</span><span style="font-size:15px;font-weight:500;color:#55524C">Melhor goleiro</span></div>
-        <div style="background:#0A0A0A;border:1.5px solid #C9A227;border-radius:2px;padding:24px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1;text-transform:uppercase">Bagre de Ouro</span><span style="font-size:15px;font-weight:500;color:rgba(255,255,255,0.88)">Pior jogador do torneio</span></div>
+        <div style="background:#0A0A0A;border:1.5px solid #C9A227;border-radius:2px;padding:24px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1;text-transform:uppercase">Bagre de Ouro</span><span style="font-size:15px;font-weight:500;color:rgba(255,255,255,0.88)">O bagre da competição</span></div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 16px;align-items:start">
         <div style="display:flex;flex-direction:column;gap:14px">
@@ -231,15 +232,7 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
         <div style="background:#fff;border:1px solid #E3E0DA;border-radius:2px;display:flex;flex-direction:column">
           <div style="display:flex;align-items:center;gap:12px;padding:16px 18px">
             <span style="width:14px;height:14px;flex-shrink:0;border:1.5px solid #111;background:{{ t.color }}"></span>
-            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:23px;line-height:1.05;text-transform:uppercase">{{ t.name }}</span><span style="font-size:13px;font-weight:600;color:#6B6862">{{ t.form }}</span></span>
-          </div>
-          <div style="margin:0 18px 14px;padding:14px 8px 10px;background:#2E7D4F;border:2px solid #1F5E3A;border-radius:2px;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(transparent calc(50% - 1px),rgba(255,255,255,0.35) calc(50% - 1px),rgba(255,255,255,0.35) calc(50% + 1px),transparent calc(50% + 1px))">
-            <sc-for list="{{ t.rows }}" as="row" hint-placeholder-count="3">
-              <div style="display:flex;justify-content:space-around;gap:4px">
-                <sc-for list="{{ row.ps }}" as="pp" hint-placeholder-count="2"><span style="display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0"><span style="width:22px;height:22px;border-radius:50%;border:2px solid #111;background:{{ t.color }}"></span><span style="font-size:12px;font-weight:700;color:#fff;text-align:center;line-height:1.1">{{ pp.n }}</span></span></sc-for>
-              </div>
-            </sc-for>
-            <div style="display:flex;justify-content:center"><span style="display:flex;flex-direction:column;align-items:center;gap:3px"><span style="width:22px;height:22px;border-radius:50%;border:2px solid #111;background:#F2C94C"></span><span style="font-size:12px;font-weight:700;color:#fff">{{ t.gk }}</span></span></div>
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:23px;line-height:1.05;text-transform:uppercase">{{ t.name }}</span>
           </div>
           <div style="display:grid;grid-template-columns:1fr auto;padding:8px 18px;background:#C8102E;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#fff"><span>Jogador</span><span>Pote</span></div>
           <sc-for list="{{ t.players }}" as="pl" hint-placeholder-count="7">
@@ -401,6 +394,7 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
             </div>
             <div style="display:flex;flex-direction:column;gap:6px">
               <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862">Escalação</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px">{{ myForm }}</span></div>
+              <span style="font-size:13px;font-weight:600;color:#6B6862">{{ myStats }}</span>
               <div style="position:relative;width:100%;max-width:340px;margin:0 auto 6px;aspect-ratio:3/4;border:3px solid rgba(255,255,255,0.8);border-radius:6px;overflow:hidden;background:repeating-linear-gradient(0deg,#2F8A4E 0 10%,#2A7C46 10% 20%);display:flex;flex-direction:column;justify-content:space-around;padding:10px 6px">
                 <div style="position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,255,255,0.5)"></div>
                 <div style="position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,0.5);border-radius:50%"></div>
@@ -415,7 +409,7 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
               </div>
               <sc-for list="{{ myPlayers }}" as="p" hint-placeholder-count="6">
                 <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;border-bottom:1px solid #EFEDE8">
-                  <span style="font-weight:600;font-size:15px">{{ p.n }}</span>
+                  <span style="display:flex;align-items:center;gap:8px;min-width:0"><span style="font-weight:600;font-size:15px">{{ p.n }}</span><span title="{{ p.fitTxt }}" style="width:12px;height:12px;flex-shrink:0;border-radius:50%;background:{{ p.fit }};border:1.5px solid #111"></span></span>
                   <div style="display:flex;border:1px solid #111;border-radius:2px;overflow:hidden"><sc-for list="{{ p.opts }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="min-width:48px;min-height:36px;border:none;border-left:1px solid #111;background:{{ o.bg }};color:{{ o.fg }};font-family:'Barlow Condensed';font-weight:700;font-size:14px;cursor:pointer">{{ o.l }}</button></sc-for></div>
                 </div>
               </sc-for>
@@ -447,6 +441,17 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
         <div style="padding:10px 14px;background:#111;color:#fff;font-family:'Barlow Condensed';font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">Artilharia simulada</div>
         <sc-if value="{{ simNoScorers }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 14px;font-size:14px;color:#8A867E">Nenhum gol marcado ainda.</div></sc-if>
         <sc-for list="{{ simScorers }}" as="p" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:32px minmax(0,1fr) 40px;gap:8px;padding:8px 14px;min-height:44px;align-items:center;border-top:1px solid #EFEDE8;font-size:15px">
+            <span style="width:26px;height:26px;border-radius:2px;display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:700;font-size:15px;background:{{ p.posBg }};color:#111">{{ p.pos }}</span>
+            <span style="display:flex;align-items:center;gap:8px;min-width:0"><span style="width:10px;height:10px;flex-shrink:0;border:1.5px solid #111;background:{{ p.color }}"></span><span style="font-weight:600">{{ p.name }}</span><span style="font-size:13px;color:#6B6862">{{ p.team }}</span></span>
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-align:right">{{ p.g }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background:#fff;border:1px solid #E3E0DA;border-radius:2px;overflow:hidden">
+        <div style="padding:10px 14px;background:#111;color:#fff;font-family:'Barlow Condensed';font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">Melhores notas</div>
+        <sc-if value="{{ simNoRatings }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 14px;font-size:14px;color:#8A867E">Simule pelo menos 2 jogos de cada time.</div></sc-if>
+        <sc-for list="{{ simRatings }}" as="p" hint-placeholder-count="3">
           <div style="display:grid;grid-template-columns:32px minmax(0,1fr) 40px;gap:8px;padding:8px 14px;min-height:44px;align-items:center;border-top:1px solid #EFEDE8;font-size:15px">
             <span style="width:26px;height:26px;border-radius:2px;display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:700;font-size:15px;background:{{ p.posBg }};color:#111">{{ p.pos }}</span>
             <span style="display:flex;align-items:center;gap:8px;min-width:0"><span style="width:10px;height:10px;flex-shrink:0;border:1.5px solid #111;background:{{ p.color }}"></span><span style="font-weight:600">{{ p.name }}</span><span style="font-size:13px;color:#6B6862">{{ p.team }}</span></span>
@@ -495,6 +500,18 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
       </sc-for>
       <sc-if value="{{ simChamp }}" hint-placeholder-val="{{ false }}">
         <div style="padding:22px 20px;background:#111;color:#fff;border-top:6px solid #C9A227;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center"><span style="font-family:'Barlow Condensed';font-weight:600;font-size:15px;letter-spacing:0.14em;text-transform:uppercase;color:#C9A227">Campeão da simulação</span><span style="display:flex;align-items:center;gap:12px;font-family:'Barlow Condensed';font-weight:800;font-size:40px;text-transform:uppercase;line-height:1"><span style="width:20px;height:20px;border:2px solid #fff;background:{{ simChampColor }}"></span>{{ simChampName }}</span></div>
+      </sc-if>
+      <sc-if value="{{ simChamp }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px">
+          <sc-for list="{{ simAwards }}" as="aw" hint-placeholder-count="4">
+            <div style="padding:16px;border-radius:2px;border:1.5px solid #C9A227;background:{{ aw.bg }};color:{{ aw.fg }};display:flex;flex-direction:column;gap:6px">
+              <span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px;line-height:1;text-transform:uppercase">{{ aw.title }}</span>
+              <span style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;opacity:0.8">{{ aw.sub }}</span>
+              <span style="display:flex;align-items:center;gap:8px;margin-top:6px;font-family:'Barlow Condensed';font-weight:700;font-size:26px;text-transform:uppercase"><span style="width:12px;height:12px;flex-shrink:0;border:1.5px solid currentColor;background:{{ aw.color }}"></span>{{ aw.n }}</span>
+              <span style="font-size:13px;opacity:0.85">{{ aw.team }} · {{ aw.extra }}</span>
+            </div>
+          </sc-for>
+        </div>
       </sc-if>
     </div>
   </div>
@@ -549,10 +566,11 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
         <sc-if value="{{ lTac }}" hint-placeholder-val="{{ false }}">
           <div style="background:#fff;color:#111;border-top:4px solid #F2C94C;padding:14px;display:flex;flex-direction:column;gap:12px">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:22px;text-transform:uppercase">Jogo pausado · tática</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px">{{ myForm }}</span></div>
+              <span style="font-size:13px;font-weight:600;color:#6B6862">{{ myStats }}</span>
             <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ myStyles }}" as="st" hint-placeholder-count="5"><button onClick="{{ st.pick }}" style="min-height:40px;padding:0 12px;border:1px solid {{ st.bd }};border-radius:2px;background:{{ st.bg }};color:{{ st.fg }};font:inherit;font-weight:600;font-size:14px;cursor:pointer">{{ st.st }}</button></sc-for></div>
             <sc-for list="{{ myPlayers }}" as="p" hint-placeholder-count="6">
               <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;border-bottom:1px solid #EFEDE8">
-                <span style="font-weight:600;font-size:15px">{{ p.n }}</span>
+                <span style="display:flex;align-items:center;gap:8px;min-width:0"><span style="font-weight:600;font-size:15px">{{ p.n }}</span><span title="{{ p.fitTxt }}" style="width:12px;height:12px;flex-shrink:0;border-radius:50%;background:{{ p.fit }};border:1.5px solid #111"></span></span>
                 <div style="display:flex;border:1px solid #111;border-radius:2px;overflow:hidden"><sc-for list="{{ p.opts }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="min-width:48px;min-height:36px;border:none;border-left:1px solid #111;background:{{ o.bg }};color:{{ o.fg }};font-family:'Barlow Condensed';font-weight:700;font-size:14px;cursor:pointer">{{ o.l }}</button></sc-for></div>
               </div>
             </sc-for>
@@ -760,39 +778,70 @@ const buildMy=m=>{if(!m||!m.k||!FORM[m.k])return null;const role={...m.role};con
   const c=r=>TEAMS[m.k].p.slice(0,6).filter(n=>role[n]===r).length;return {k:m.k,st:m.st,role,rows,f:c('def')+'-'+c('mid')+'-'+c('att')};};
 const defRoles=k=>{const R=FORM[k].rows,o={};R.forEach((r,i)=>r.forEach(n=>o[n]=i===0?'def':i===R.length-1?'att':'mid'));return o;};
 const roleOf=(k,n)=>{if(MY&&MY.k===k)return MY.role[n]||'gk';const R=FORM[k].rows;const i=R.findIndex(r=>r.includes(n));return i<0?'gk':i===0?'def':i===R.length-1?'att':'mid';};
-const power=k=>{const W={def:[0.3,1],mid:[0.7,0.6],att:[1,0.2]};let a=0,aw=0,d=0,dw=0;
-  FM(k).rows.flat().forEach(n=>{const w=W[roleOf(k,n)],o=OVR[n]||75;a+=o*w[0];aw+=w[0];d+=o*w[1];dw+=w[1];});
-  return {atk:a/aw,def:d/dw,gk:OVR[TEAMS[k].p[6]]||80,ovr:FM(k).rows.flat().reduce((x,n)=>x+(OVR[n]||75),0)/6};};
+const power=k=>{const W={def:[0.3,1],mid:[0.7,0.6],att:[1,0.2]},c={def:0,mid:0,att:0};let a=0,aw=0,d=0,dw=0,m=0,o=0;const ps=FM(k).rows.flat();
+  let td=0,ta=0;ps.forEach(n=>{const r=roleOf(k,n),w=W[r],v=RT(n,r);c[r]++;o+=v;a+=v*w[0];aw+=w[0];d+=v*w[1];dw+=w[1];if(r==='mid')m+=v;if(r==='def')td=Math.max(td,v);if(r==='att')ta=Math.max(ta,v);});
+  const ctl=c.mid?m/c.mid+1.2*(c.mid-2.5):70;
+  return {atk:a/aw+1.5*(c.att-1.5)+0.5*(c.mid-2)+Math.max(0,ta-85)*0.3,def:d/dw+1.5*(c.def-2)+0.5*(c.mid-2)+Math.max(0,td-84)*0.45,ctl,gk:OVR[TEAMS[k].p[6]]||80,ovr:o/ps.length};};
+const base=()=>{if(BASE===null){const sv=MY;MY=null;const ks=Object.keys(TEAMS);let t=0;ks.forEach(k=>{const p=power(k);t+=p.atk-(0.6*p.def+0.4*p.gk);});BASE=t/ks.length;MY=sv;}return BASE;};
 const poisson=l=>{let L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random();}while(p>L);return k-1;};
 const simMatch=(hk,ak,ko)=>{const H=power(hk),A=power(ak),sh=STY[FM(hk).st],sa=STY[FM(ak).st];
-  const xg=(X,Y,sx,sy,stX,yStr,xStr)=>{let l=2.2*Math.exp(0.11*(X.atk-(0.6*Y.def+0.4*Y.gk)))*sx[0]*sy[1];if(stX==='Contra-ataque'&&yStr>xStr)l*=1.18;return l*(ko?1.5:1);};
-  const gh=poisson(xg(H,A,sh,sa,FM(hk).st,A.ovr,H.ovr)),ga=poisson(xg(A,H,sa,sh,FM(ak).st,H.ovr,A.ovr));
+  const xg=(X,Y,stX,stY)=>{let l=XGB(X,Y)*styMul(X,stX,Y,stY);l=l>2.6?2.6+(l-2.6)*0.35:l;return l*(ko?1.5:1);};
+  const gh=poisson(xg(H,A,FM(hk).st,FM(ak).st)),ga=poisson(xg(A,H,FM(ak).st,FM(hk).st));
   const RW={att:3,mid:1.8,def:0.7,gk:0.03};
-  const pick=k=>{const ps=TEAMS[k].p.map(n=>[n,Math.max(1,(OVR[n]||75)-60)*RW[roleOf(k,n)]]);let r=Math.random()*ps.reduce((x,p)=>x+p[1],0);for(const p of ps){r-=p[1];if(r<=0)return p[0];}return ps[0][0];};
-  const g=[];for(let i=0;i<gh;i++)g.push({s:'h',n:pick(hk)});for(let i=0;i<ga;i++)g.push({s:'a',n:pick(ak)});
-  const out={g,on:true};if(ko&&gh===ga)out.pw=Math.random()<0.5+(H.gk-A.gk)*0.02?'h':'a';return out;};
+  const pick=k=>{const ps=TEAMS[k].p.map(n=>[n,Math.max(1,AT(n)-60)*RW[roleOf(k,n)]*(1+0.22*(G26[n]||0))*(DEC[n]?1.3:1)]);let r=Math.random()*ps.reduce((x,p)=>x+p[1],0);for(const p of ps){r-=p[1];if(r<=0)return p[0];}return ps[0][0];};
+  const g=[];for(let i=0;i<gh;i++){const n=pick(hk);g.push({s:'h',n,as:Math.random()<0.8?pickAs(hk,n):null});}for(let i=0;i<ga;i++){const n=pick(ak);g.push({s:'a',n,as:Math.random()<0.8?pickAs(ak,n):null});}
+  const out={g,on:true,d:{...genDef(hk),...genDef(ak)},sv:{h:poisson(2),a:poisson(2)}};if(ko&&gh===ga)out.pw=Math.random()<0.5+(H.gk-A.gk)*0.015+(pkSave(TEAMS[hk].p[6])-pkSave(TEAMS[ak].p[6]))*1.5?'h':'a';return out;};
+const PKT={BRA:['Holz'],REG:['Ph'],GRU:['Rabiot'],IDV:['Martin','Bebeto'],ELD:['Toninho','Rodi'],CDP:['Pepê'],CIM:['Borba']};
+const PKGK={'Igna':1,'Sucassas':1,'Vini Petter':1};
+const pkTaker=k=>{const l=PKT[k];return l[Math.floor(Math.random()*l.length)];};
+const pkSave=gk=>PKGK[gk]?0.1:0;
+const pickAs=(k,sc)=>{const RA={att:1.5,mid:3,def:1,gk:0.1};const ps=TEAMS[k].p.filter(n=>n!==sc).map(n=>[n,Math.max(1,RT(n,'mid')-65)*RA[roleOf(k,n)]]);let r=Math.random()*ps.reduce((x,p)=>x+p[1],0);for(const p of ps){r-=p[1];if(r<=0)return p[0];}return ps[0][0];};
+const genDef=k=>{const RD={def:3.2,mid:1.6,att:0.5};const o={};TEAMS[k].p.slice(0,6).forEach(n=>{o[n]=poisson(RD[roleOf(k,n)]*Math.pow(RT(n,'def')/80,3));});return o;};
+const DEC={'Martin':1,'Pepê':1,'Rodi':1,'Rey':1,'Rabiot':1,'Pi Guerra':1,'Pitt':1,'Krieger':1};
+let LG=null;
+const XGB=(X,Y)=>{const L=lg();return 1.42*Math.exp(0.024*(X.atk-L.atk)-0.024*(Y.def-L.def)-0.018*(Y.gk-L.gk)+0.012*(X.ctl-Y.ctl));};
+const lg=()=>{if(!LG){const sv=MY;MY=null;const ks=Object.keys(TEAMS),ps=ks.map(power);MY=sv;const av=f=>ps.reduce((x,p)=>x+p[f],0)/ps.length;LG={atk:av('atk'),def:av('def'),ctl:av('ctl'),gk:av('gk')};}return LG;};
+const styMul=(X,sx,Y,sy)=>{const L=lg(),E=Math.exp;let o=1,c=1;
+  if(sx==='Ofensivo')o=1.3*E(0.035*(X.atk-L.atk));
+  else if(sx==='Defensivo')o=0.7;
+  else if(sx==='Contra-ataque')o=0.92*E(0.035*(X.atk-L.atk))*(Y.ovr>X.ovr?1.3:1);
+  else if(sx==='Posse de bola')o=0.9*E(0.035*(X.ctl-L.ctl));
+  if(sy==='Ofensivo')c=1.25;
+  else if(sy==='Defensivo')c=0.65*E(-0.035*(Y.def-L.def));
+  else if(sy==='Contra-ataque')c=0.9;
+  else if(sy==='Posse de bola')c=0.9*E(-0.035*(Y.ctl-L.ctl));
+  const v=o*c;return v>1.6?1.6+(v-1.6)*0.4:v;};
 const genMatch=(hk,ak,ko,from=0,prev=[])=>{const dur=(ko?24:15)*60,P={h:power(hk),a:power(ak)},K={h:hk,a:ak},st={h:FM(hk).st,a:FM(ak).st};
-  const xg=(x,y)=>{let l=2.2*Math.exp(0.11*(P[x].atk-(0.6*P[y].def+0.4*P[y].gk)))*STY[st[x]][0]*STY[st[y]][1];if(st[x]==='Contra-ataque'&&P[y].ovr>P[x].ovr)l*=1.18;return l*(ko?1.5:1);};
+  const xg=(x,y)=>{let l=XGB(P[x],P[y])*styMul(P[x],st[x],P[y],st[y]);l=l>2.6?2.6+(l-2.6)*0.35:l;return l*(ko?1.5:1);};
   const RW={att:3,mid:1.8,def:0.7,gk:0.03};
-  const pick=k=>{const ps=TEAMS[k].p.map(n=>[n,Math.max(1,(OVR[n]||75)-60)*RW[roleOf(k,n)]]);let r=Math.random()*ps.reduce((x,p)=>x+p[1],0);for(const p of ps){r-=p[1];if(r<=0)return p[0];}return ps[0][0];};
+  const pick=(k,t)=>{const late=t>dur*0.66;const ps=TEAMS[k].p.map(n=>[n,Math.max(1,AT(n)-60)*RW[roleOf(k,n)]*(1+0.22*(G26[n]||0))*(DEC[n]?(late?2:1.15):1)]);let r=Math.random()*ps.reduce((x,p)=>x+p[1],0);for(const p of ps){r-=p[1];if(r<=0)return p[0];}return ps[0][0];};
   const PLAY=['gol','pen','pdef','def','fora','trave'];
-  const ev=prev.filter(e=>PLAY.includes(e.k)&&(e.t<=from||(e.pen&&e.t-25<=from)));const span=Math.max(0,dur-from-30);
-  ['h','a'].forEach(x=>{const y=x==='h'?'a':'h',gk=TEAMS[K[y]].p[6],go=OVR[gk]||80,n=span>0?poisson(xg(x,y)*2.8*span/dur):0;
-    for(let i=0;i<n;i++){const t=from+15+Math.floor(Math.random()*span),sh=pick(K[x]),so=OVR[sh]||75;
-      if(Math.random()<0.07){const ok=Math.random()<0.78-(go-83)*0.02;ev.push({t,s:x,k:'pen',n:sh,gk});ev.push({t:t+25,s:x,k:ok?'gol':'pdef',n:sh,gk,pen:true});continue;}
-      const pg=Math.min(0.6,Math.max(0.15,(1/2.8)*(1+(so-go)*0.03))),r=Math.random();
-      if(r<pg)ev.push({t,s:x,k:'gol',n:sh,gk});else{const q=Math.random();ev.push({t,s:x,k:q<0.45?'def':q<0.87?'fora':'trave',n:sh,gk});}}});
+  const ev=prev.filter(e=>PLAY.includes(e.k)&&(e.t<=from||(e.pen&&e.t-25<=from)));
+  const lam={h:xg('h','a')*2.8/dur,a:xg('a','h')*2.8/dur},sc={h:ev.filter(e=>e.k==='gol'&&e.s==='h').length,a:ev.filter(e=>e.k==='gol'&&e.s==='a').length},STEP=10;
+  for(let t0=from+15;t0<dur-15;t0+=STEP){for(const x of ['h','a']){const y=x==='h'?'a':'h',late=t0>dur*0.6,diff=sc[x]-sc[y];
+    const m=late&&diff<0?(diff<-1?1.25:1.45):late&&diff>0?0.8:1;
+    if(Math.random()>=lam[x]*STEP*m)continue;
+    const t=t0+Math.floor(Math.random()*STEP),gk=TEAMS[K[y]].p[6],go=OVR[gk]||80,sh=pick(K[x],t),so=RT(sh,roleOf(K[x],sh));
+    if(Math.random()<0.07){const tk=pkTaker(K[x]);const ok=Math.random()<0.8-(go-83)*0.015-pkSave(gk)+(AT(tk)-85)*0.01+(DEC[tk]&&t>dur*0.66?0.07:0);ev.push({t,s:x,k:'pen',n:tk,gk});ev.push({t:t+25,s:x,k:ok?'gol':'pdef',n:tk,gk,pen:true});if(ok)sc[x]++;continue;}
+    const pg=Math.min(0.65,Math.max(0.15,(1/2.8)*(1+(so-go)*0.03)+(DEC[sh]&&t>dur*0.66?0.1:0))),r=Math.random();
+    if(r<pg){ev.push({t,s:x,k:'gol',n:sh,gk,as:Math.random()<0.8?pickAs(K[x],sh):null});sc[x]++;}else{const q=Math.random();ev.push({t,s:x,k:q<0.45?'def':q<0.87?'fora':'trave',n:sh,gk});}}}
   ev.sort((p,q)=>p.t-q.t);
   if(ko)ev.push({t:720,k:'int'});
   ev.push({t:dur,k:'fim'});ev.sort((p,q)=>p.t-q.t);
   const gh=ev.filter(e=>e.k==='gol'&&e.s==='h').length,ga=ev.filter(e=>e.k==='gol'&&e.s==='a').length;
   let end=dur;
-  if(ko&&gh===ga){const sc={h:0,a:0},tk={h:[...TEAMS[hk].p.slice(0,6)].sort((p,q)=>(OVR[q]||0)-(OVR[p]||0)),a:[...TEAMS[ak].p.slice(0,6)].sort((p,q)=>(OVR[q]||0)-(OVR[p]||0))};
+  if(ko&&gh===ga){const ord=k=>{const f=PKT[k].filter(n=>TEAMS[k].p.includes(n));return [...f,...TEAMS[k].p.slice(0,6).filter(n=>!f.includes(n)).sort((p,q)=>AT(q)-AT(p))];};const sc={h:0,a:0},tk={h:ord(hk),a:ord(ak)};
     ev.push({t:dur+10,k:'disp'});let i=0,t=dur+25;
-    while(true){for(const x of ['h','a']){const y=x==='h'?'a':'h',gk=TEAMS[K[y]].p[6],n=tk[x][i%6];const ok=Math.random()<0.76-((OVR[gk]||80)-83)*0.02+((OVR[n]||75)-80)*0.005;if(ok)sc[x]++;ev.push({t,s:x,k:ok?'sgol':'sdef',n,gk});t+=18;}
+    while(true){for(const x of ['h','a']){const y=x==='h'?'a':'h',gk=TEAMS[K[y]].p[6],n=tk[x][i%6];const ok=Math.random()<0.76-((OVR[gk]||80)-83)*0.015-pkSave(gk)+(AT(n)-80)*0.005+(DEC[n]?0.07:0);if(ok)sc[x]++;ev.push({t,s:x,k:ok?'sgol':'sdef',n,gk});t+=18;}
       i++;if(i>=5&&sc.h!==sc.a)break;if(i<5){const rem=5-i;if(sc.h>sc.a+rem||sc.a>sc.h+rem)break;}}
     end=t;ev.push({t:end,k:'fimp'});}
   return {ev,dur,end};};
+const G26={'Pepê':4,'Martin':4,'Ph':4,'Rabiot':4,'Holz':4,'Bebeto':4,'Borba':4,'Rey':4,'Toninho':2,'Rodi':2,'Levin':2,'Conceição':2,'Murilo':2,'Pi Guerra':2,'Lunardi':2,'Meira':2,'Bruno':2,'Meirinho':2,'Krieger':2};
+const ATR={'Pepê':[90,90,84],'Martin':[86,92,90],'Ph':[86,89,88],'Rabiot':[92,87,75],'Holz':[88,88,83],'André':[77,86,92],'Rodi':[85,91,75],'Conceição':[84,87,85],'Fred Tyska':[87,84,75],'Toninho':[82,87,87],'Trindade':[82,89,80],'Bebeto':[89,82,82],'Borba':[89,80,74],'Murilo':[89,84,89],'Guarda':[80,85,89],'Levin':[87,80,75],'Guiga':[85,85,80],'Rey':[87,84,80],'Jonas':[72,84,88],'Pi Guerra':[84,84,84],'Ph Laba':[84,86,75],'Jorge':[82,82,82],'Lunardi':[82,70,80],'Dudu Luzes':[79,83,79],'Enrico Fuentes':[70,73,85],'Bruno':[75,83,80],'Lubi':[82,82,70],'Rigo':[67,77,83],'Terra':[73,76,80],'Meirinho':[84,70,70],'Pedrinho':[70,78,78],'Cebola':[79,79,79],'Krieger':[84,74,72],'Luís':[79,79,79],'Pitt':[84,70,70],'Schi':[65,77,75],'Krupp':[70,76,75],'Perneta':[68,70,78],'Meira':[77,60,80],'Rafa':[75,74,76],'Fimous':[75,75,77],'Enrico':[60,62,78]};
+const RI={att:0,mid:1,def:2};
+const RT=(n,r)=>ATR[n]?ATR[n][RI[r]??0]:(OVR[n]||75);
+const AT=n=>ATR[n]?ATR[n][0]:(OVR[n]||75);
+let BASE=null;
 const POTES=[
   ['Pote 1','Craques',[['Pepê','MEIA'],['Martin','MEIA'],['Ph','MEIA'],['Rabiot','ATA'],['Holz','ATA'],['André','ZAG'],['Rodi','ALA']]],
   ['Pote 2','',[['Conceição','MEIA'],['Fred Tyska','ALA'],['Toninho','ALA'],['Trindade','MEIA'],['Bebeto','ATA'],['Borba','ATA'],['Murilo','ZAG']]],
@@ -851,7 +900,7 @@ class Component extends DCLogic {
       else this.setState({live:{...L,clock:c,focus:null}});
       if(c>=L.end){clearInterval(this._lt);setTimeout(()=>this.saveLive(),50);}},100);}
   saveLive(){const L=this.state.live;if(!L||L.saved)return;
-    const g=L.ev.filter(e=>e.k==='gol').map(e=>({s:e.s,n:e.n}));const out={g,on:true};
+    const g=L.ev.filter(e=>e.k==='gol').map(e=>({s:e.s,n:e.n,as:e.as||null}));const svc=sd=>L.ev.filter(e=>e.s===sd&&(e.k==='def'||e.k==='pdef'||e.k==='sdef')).length;const out={g,on:true,d:{...genDef(L.hk),...genDef(L.ak)},sv:{h:svc('a'),a:svc('h')}};
     if(L.ko){const sh=L.ev.filter(e=>e.k==='sgol'&&e.s==='h').length,sa=L.ev.filter(e=>e.k==='sgol'&&e.s==='a').length;if(sh!==sa)out.pw=sh>sa?'h':'a';}
     const sim={...(this.state.sim||{}),[L.id]:out};try{localStorage.setItem('sc27sim',JSON.stringify(sim))}catch(e){}
     this.setState({sim,live:{...L,saved:true}});}
@@ -861,18 +910,19 @@ class Component extends DCLogic {
     const shoot=shown.some(e=>e.k==='disp');
     const mm=t=>Math.floor(t/60)+"'";
     const TAG={gol:['GOL',RED,WHITE],pen:['PÊNALTI',GOLD,BLACK],pdef:['DEFENDEU',BLACK,WHITE],def:['DEFESA','#2f6fe0',WHITE],fora:['PRA FORA','#E3E0DA',BLACK],trave:['TRAVE','#E3E0DA',BLACK],int:['INTERVALO','#E3E0DA',BLACK],fim:['FIM','#111',WHITE],disp:['PÊNALTIS',GOLD,BLACK],sgol:['CONVERTEU','#1f9d55',WHITE],sdef:['PERDEU','#111',WHITE],fimp:['FIM',BLACK,WHITE]};
+    const POTN=Object.fromEntries(POTES.flatMap((p,i)=>p[2].map(x=>[x[0],i]))),milagre=n=>POTN[n]>=4&&POTN[n]<6,BAG=' Que cara bagre, hein!';
     const txt=e=>{const tn=e.s?T[e.s].name:'';switch(e.k){
-      case 'gol':return e.pen?e.n+' bate o pênalti e marca para o '+tn+'!':'GOL do '+tn+'! '+e.n+' balança a rede.';
+      case 'gol':return (milagre(e.n)?'Que milagre! É gol do '+e.n+'! '+(e.pen?'De pênalti, ':'')+'o '+tn+' comemora.':e.pen?e.n+' bate o pênalti e marca para o '+tn+'!':'GOL do '+tn+'! '+e.n+' balança a rede.')+(e.as?' Assistência de '+e.as+'.':'');
       case 'pen':return 'Pênalti para o '+tn+'! '+e.n+' vai para a cobrança.';
-      case 'pdef':return e.gk+' defende o pênalti de '+e.n+'!';
+      case 'pdef':return e.gk+' defende o pênalti de '+e.n+'!'+BAG;
       case 'def':return e.n+' finaliza e '+e.gk+' faz a defesa.';
-      case 'fora':return e.n+' chuta para fora.';
+      case 'fora':return e.n+' chuta para fora.'+(milagre(e.n)||POTN[e.n]===5||e.t%3===0?BAG:'');
       case 'trave':return e.n+' acerta a trave!';
       case 'int':return 'Fim do primeiro tempo.';
       case 'fim':return 'Fim de jogo.';
       case 'disp':return 'Empate! A vaga vai ser decidida nos pênaltis.';
       case 'sgol':return e.n+' converte para o '+tn+'.';
-      case 'sdef':return e.n+' perde! '+e.gk+' fica com a bola.';
+      case 'sdef':return e.n+' perde! '+e.gk+' fica com a bola.'+BAG;
       case 'fimp':return 'Fim da disputa de pênaltis.';}return '';};
     const last=L.focus,recent=last&&last.s;
     const hy=t=>25+((t*37)%50);
@@ -906,7 +956,7 @@ class Component extends DCLogic {
     const RL=[['def','DEF'],['mid','MEIO'],['att','ATA']];
     return {myChoices:choices,myOn:true,myName:TEAMS[MY.k].name,myColor:TEAMS[MY.k].color,myRows:[...MY.rows].reverse().map(r=>({ps:r.map(n=>({n}))})),myForm:MY.f,myGk:TEAMS[MY.k].p[6],
       myStyles:Object.keys(STY).map(st=>({st,bg:MY.st===st?RED:WHITE,fg:MY.st===st?WHITE:BLACK,bd:MY.st===st?RED:'#D8D4CC',pick:()=>setMy({...m,st})})),
-      myPlayers:TEAMS[MY.k].p.slice(0,6).map(n=>({n,opts:RL.map(([r,l])=>({l,bg:MY.role[n]===r?BLACK:WHITE,fg:MY.role[n]===r?WHITE:BLACK,pick:()=>setMy({...m,role:{...m.role,[n]:r}})}))})),
+      myStats:'● verde: encaixe ideal · ● amarelo: ok · ● vermelho: fora de posição',myPlayers:TEAMS[MY.k].p.slice(0,6).map(n=>({n,...(()=>{const v=RT(n,MY.role[n]),best=ATR[n]?Math.max(...ATR[n]):v,g=best-v;return g<=2?{fit:'#1f9d55',fitTxt:'Encaixe ideal'}:g<=7?{fit:'#F2C94C',fitTxt:'Encaixe ok'}:{fit:'#D6121F',fitTxt:'Fora de posição'};})(),opts:RL.map(([r,l])=>({l,bg:MY.role[n]===r?BLACK:WHITE,fg:MY.role[n]===r?WHITE:BLACK,pick:()=>setMy({...m,role:{...m.role,[n]:r}})}))})),
       myReset:()=>setMy({k:MY.k,st:FORM[MY.k].st,role:defRoles(MY.k)})};}
   simVals(){
     const myV=this.myVals();
@@ -951,7 +1001,33 @@ class Component extends DCLogic {
       if(others.length)runSim(others.map(q=>[q.id,q.hk,q.ak,q.ko]));this.startLive(mine.id,mine.hk,mine.ak,mine.ko);};
     const sc=Object.entries(sm).map(([k,g])=>{const [t,n]=k.split('|');return {name:n,team:TEAMS[t].name,color:TEAMS[t].color,g};}).sort((p,q)=>q.g-p.g||p.name.localeCompare(q.name));
     sc.forEach((p,i)=>{p.pos=i>0&&sc[i-1].g===p.g?sc[i-1].pos:i+1;p.posBg=p.pos===1?GOLD:'#EFEDE8';});
+    const seed=JSON.stringify(S),hs=t=>{let x=7;for(let i=0;i<t.length;i++)x=(x*31+t.charCodeAt(i))|0;return ((x>>>0)%1000)/1000;};
+    const PS={};
+    queue.forEach(q=>{const x=S[q.id];if(!q.ok||!x||!x.on)return;const g=x.g||[],Hh=g.filter(e=>e.s==='h').length,Aa=g.length-Hh;
+      [['h',q.hk,Hh,Aa],['a',q.ak,Aa,Hh]].forEach(([sd,k,gf,gc])=>{const rs=gf>gc?1:gf<gc?-1:(x.pw?(x.pw===sd?0.5:-0.5):0);
+        TEAMS[k].p.forEach((n,i)=>{const gk=i===6,r=gk?'gk':roleOf(k,n),go=g.filter(e=>e.s===sd&&e.n===n).length,as=g.filter(e=>e.s===sd&&e.as===n).length;
+          const d=x.d?(x.d[n]||0):Math.floor(hs(q.id+n)*4*(r==='def'?1:r==='mid'?0.5:0.2)),sv=gk?(x.sv?(x.sv[sd]||0):Math.floor(hs(q.id+n)*4)):0;
+          let nt=6+go+as*0.6+d*0.18+sv*0.35+rs*0.45+(hs(seed+q.id+n)-0.5)*1.2;if(r==='def'||gk)nt+=gc===0?0.7:-gc*0.2;nt=Math.max(3,Math.min(10,nt));
+          const P=PS[n]||(PS[n]={n,k,gk,sum:0,j:0,g:0,a:0,d:0,kog:0});P.sum+=nt;P.j++;P.g+=go;P.a+=as;P.d+=d;if(q.ko)P.kog+=go+as;});});});
+    const PL=Object.values(PS).map(p=>({...p,avg:p.sum/p.j}));
+    const simRatings=PL.filter(p=>p.j>=2).sort((p,q)=>q.avg-p.avg).slice(0,7).map((p,i)=>({pos:i+1,posBg:i===0?GOLD:'#EFEDE8',name:p.n,team:TEAMS[p.k].name,color:TEAMS[p.k].color,g:p.avg.toFixed(1)}));
+    let simAwards=[];
+    if(fi.win){const ga={},gp={};queue.forEach(q=>{const x=S[q.id];if(!q.ok||!x||!x.on)return;const h=(x.g||[]).filter(g=>g.s==='h').length,a=(x.g||[]).length-h;ga[q.hk]=(ga[q.hk]||0)+a;ga[q.ak]=(ga[q.ak]||0)+h;gp[q.hk]=(gp[q.hk]||0)+1;gp[q.ak]=(gp[q.ak]||0)+1;});
+      const tb={};list.forEach((r,i)=>tb[r.k]=(6-i)*0.4);[sd(0),sd(1),q1.win,q2.win].forEach(k=>{if(k)tb[k]+=1.5;});[s1.win,s2.win].forEach(k=>{if(k)tb[k]+=1.5;});tb[fi.win]+=2;
+      const PN=Object.fromEntries(POTES.flatMap((p,i)=>p[2].map(x=>[x[0],i])));
+      const out=PL.filter(p=>!p.gk).map(p=>({...p,sc:(p.avg-6)*3+p.g*0.35+p.a*0.3+p.d*0.05+tb[p.k]*0.7+p.kog*0.5+hs(seed+'bo'+p.n)*1.2})).sort((p,q)=>q.sc-p.sc);
+      const best=out[0],rev=out.find(p=>PN[p.n]>=4&&PN[p.n]<6),top=sc[0];
+      const worst=out.filter(p=>PN[p.n]<=3).map(p=>({...p,dis:(Math.max(...(ATR[p.n]||[75]))-80)*0.4+(3-PN[p.n])*0.8-(p.avg-6)*3.5-p.g*0.3-tb[p.k]*0.4-hs(seed+'bg'+p.n)})).sort((p,q)=>q.dis-p.dis)[0];
+      const gk=Object.keys(TEAMS).map(k=>({k,n:TEAMS[k].p[6],r:(ga[k]||0)/Math.max(1,gp[k]||1),ga:ga[k]||0,gp:gp[k]||0,av:PS[TEAMS[k].p[6]]?PS[TEAMS[k].p[6]].sum/PS[TEAMS[k].p[6]].j:0})).sort((p,q)=>p.r-q.r||q.av-p.av)[0];
+      const ex=p=>'Nota '+p.avg.toFixed(1)+' · '+p.g+' gols · '+p.a+' assist.';
+      const A=(title,sub,n,k,extra,bg,fg)=>({title,sub,n,team:TEAMS[k].name,color:TEAMS[k].color,extra,bg,fg});
+      simAwards=[A('Bola de Ouro','Melhor jogador',best.n,best.k,ex(best),GOLD,BLACK),
+        rev?A('Cocástico','Revelação (Potes 5 e 6)',rev.n,rev.k,ex(rev),RED,WHITE):null,
+        top?{title:'Artilheiro',sub:'Mais gols',n:top.name,team:top.team,color:top.color,extra:top.g+' gols',bg:BLACK,fg:WHITE}:null,
+        A('Luva de Ouro','Melhor goleiro',gk.n,gk.k,gk.ga+' gols sofridos em '+gk.gp+' jogos',WHITE,BLACK),
+        worst?A('Bagre de Ouro','A maior decepção',worst.n,worst.k,ex(worst)+' · Pote '+(PN[worst.n]+1),'#0A0A0A',WHITE):null].filter(Boolean);}
     return {...myV,hasMine:!!mine,playMine,mineLabel:MY?'Jogar com o '+TEAMS[MY.k].name:'',simRounds,hasNext:!!nx,simNext:()=>{if(nx)this.startLive(nx.id,nx.hk,nx.ak,nx.ko);},...this.liveVals(),simPlayed:played+' de 21 jogos simulados',simScorers:sc.slice(0,7),simNoScorers:!sc.length,
+      simAwards,simRatings,simNoRatings:!simRatings.length,
       simChamp:!!fi.win,simChampName:fi.win?TEAMS[fi.win].name:'',simChampColor:fi.win?TEAMS[fi.win].color:'transparent',
       simReset:()=>{if(confirm('Zerar toda a simulação?'))save({});},
       simTable:list.map((r,i)=>({...TEAMS[r.k],...r,rowBg:MY&&MY.k===r.k?'#FBF3D6':'transparent',pos:i+1,sgTxt:(r.sg>0?'+':'')+r.sg,posBg:i<2?RED:i<6?GOLD:'#E3E0DA',posFg:i<2?WHITE:i<6?BLACK:'#6B6862'}))};
