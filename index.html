@@ -210,8 +210,14 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
               </div>
             </sc-for>
           </div>
+          <sc-if value="{{ p.hasRes }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:8px;padding:12px 20px 14px;border-top:2px solid #E3E0DA">
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#C8102E">Reservas</span>
+              <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ p.res }}" as="r" hint-placeholder-count="2"><span style="padding:5px 10px;border:1px dashed #9A968D;border-radius:2px;font-weight:600;font-size:15px;color:#3A3834">{{ r.n }}</span></sc-for></div>
+            </div>
+          </sc-if>
           <div style="margin-top:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 20px;background:#F5F4F1;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#6B6862">
-            <span>{{ p.summary }}</span><span>+ 2–3 reservas</span>
+            <span>{{ p.summary }}</span><span>{{ p.resTxt }}</span>
           </div>
         </div>
       </sc-for>
@@ -852,6 +858,7 @@ const POTES=[
   ['Pote 6','Bagres',[['Schi','ALA'],['Krupp','ZAG'],['Perneta','ALA'],['Meira','ZAG'],['Rafa','ALA'],['Fimous','ALA'],['Enrico','ZAG']]],
   ['Goleiros','Pote exclusivo',[['Igna','GOL'],['Kopper','GOL'],['Vini Petter','GOL'],['Igor','GOL'],['Jordan','GOL'],['Sucassas','GOL'],['Cacique','GOL']]],
 ];
+const RESV={'Pote 1':['Ico Freitas'],'Pote 2':['Cava','Pastl'],'Pote 3':['Toledo','Lucas','Corazza'],'Pote 4':['Tadi','Madke'],'Pote 5':['Marco','Fred GC'],'Pote 6':['DK','JG','Cauã']};
 const ROUNDS=[
   {day:1,n:1,folga:'BRA',m:[['14:40','REG','CDP'],['15:00','GRU','IDV'],['15:20','ELD','CIM']]},
   {day:1,n:2,folga:'IDV',m:[['15:40','BRA','CDP'],['16:00','REG','CIM'],['16:20','GRU','ELD']]},
@@ -1154,8 +1161,8 @@ class Component extends DCLogic {
       potes:POTES.map((p,i)=>{
         const imgs=['jogador.jpg','duelo.jpg','time-azul.jpg','time-verde.jpg','jogo-noite.jpg','torcida.jpg','foto-oficial.jpg'];
         const tint=i===0?'rgba(201,162,39,0.93),rgba(160,124,20,0.88)':i===5?'rgba(12,12,12,0.94),rgba(30,30,30,0.86)':i===6?'rgba(110,6,22,0.94),rgba(200,16,46,0.86)':'rgba(200,16,46,'+(0.95-(i-1)*0.02)+'),rgba(140,10,30,0.86)';
-        const cnt={};p[2].forEach(x=>{if(x[1])cnt[x[1]]=(cnt[x[1]]||0)+1;});
-        return {title:p[0],num:i===6?'GK':String(i+1),tag:p[1]||'Nível '+(i+1),
+        const cnt={};p[2].forEach(x=>{if(x[1])cnt[x[1]]=(cnt[x[1]]||0)+1;});const rs=RESV[p[0]]||[];
+        return {title:p[0],res:rs.map(n=>({n})),hasRes:rs.length>0,resTxt:rs.length?rs.length+(rs.length>1?' reservas':' reserva'):'',num:i===6?'GK':String(i+1),tag:p[1]||'Nível '+(i+1),
           headBg:'linear-gradient(135deg,'+tint+'),url(fotos/'+imgs[i]+') center/cover',fg:i===0?BLACK:WHITE,tagColor:i===0?BLACK:i===5?'#F2C94C':'rgba(255,255,255,0.85)',
           meter:i===6?[]:[0,1,2,3,4,5].map(k=>({c:k<6-i?(i===0?BLACK:i===5?'#F2C94C':WHITE):(i===0?'rgba(0,0,0,0.2)':'rgba(255,255,255,0.25)')})),
           summary:Object.entries(cnt).sort((x,y)=>y[1]-x[1]).map(([k,v])=>v+' '+k).join(' · '),
