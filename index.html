@@ -279,8 +279,8 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
               <div style="border-top:1px solid #EFEDE8;padding:10px 0 8px;display:flex;flex-direction:column;gap:4px">
                 <div style="display:flex;justify-content:space-between;gap:8px;font-family:'Barlow Condensed';font-size:14px;font-weight:600;letter-spacing:0.06em;color:#8A867E"><span>{{ m.time }}</span><span style="font-weight:700;color:{{ m.stColor }}">{{ m.penTxt }}</span></div>
                 <sc-for list="{{ m.sides }}" as="s" hint-placeholder-count="2">
-                  <div style="display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:46px">
-                    <span style="width:12px;height:12px;border:1.5px solid #111;background:{{ s.color }}"></span>
+                  <div style="display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:46px">
+                    <span style="width:30px;height:30px;flex-shrink:0;display:grid;place-items:center"><sc-if value="{{ s.hasCrest }}" hint-placeholder-val="{{ true }}"><img src="{{ s.crest }}" alt="" style="width:30px;height:30px;object-fit:contain"></sc-if><sc-if value="{{ s.noCrest }}" hint-placeholder-val="{{ false }}"><span style="width:12px;height:12px;border:1.5px solid #111;background:{{ s.color }}"></span></sc-if></span>
                     <span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:600;font-size:16px;line-height:1.2;text-wrap:pretty;opacity:{{ s.op }}">{{ s.name }}</span><span style="font-size:12px;color:#8A867E">{{ s.sub }}</span><span style="font-size:13px;font-weight:600;color:#C8102E;line-height:1.3">{{ s.goals }}</span></span>
                     <span style="width:44px;height:40px;display:grid;place-items:center;border-radius:2px;font-family:'Barlow Condensed';font-weight:700;font-size:22px;background:{{ s.bg }};color:{{ s.fg }}">{{ s.score }}</span>
                   </div>
@@ -312,7 +312,7 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
           <div style="display:grid;grid-template-columns:{{ tCols }};gap:4px;padding:8px 10px;min-height:52px;align-items:center;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;border-top:1px solid #EFEDE8">
             <span style="justify-self:center;width:26px;height:26px;border-radius:2px;display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:700;font-size:16px;background:{{ r.posBg }};color:{{ r.posFg }}">{{ r.pos }}</span>
             <span style="display:flex;align-items:center;gap:10px;text-align:left;min-width:0">
-              <span style="width:12px;height:12px;flex-shrink:0;border:1.5px solid #111;background:{{ r.color }}"></span>
+              <span style="width:28px;height:28px;flex-shrink:0;display:grid;place-items:center"><sc-if value="{{ r.hasCrest }}" hint-placeholder-val="{{ true }}"><img src="{{ r.crest }}" alt="" style="width:28px;height:28px;object-fit:contain"></sc-if><sc-if value="{{ r.noCrest }}" hint-placeholder-val="{{ false }}"><span style="width:12px;height:12px;border:1.5px solid #111;background:{{ r.color }}"></span></sc-if></span>
               <span style="font-weight:600;font-size:15px;line-height:1.15;text-wrap:pretty">{{ r.name }}</span>
             </span>
             <span>{{ r.j }}</span><span>{{ r.v }}</span><span>{{ r.e }}</span><span>{{ r.d }}</span><sc-if value="{{ desktop }}" hint-placeholder-val="{{ false }}"><span>{{ r.gp }}</span><span>{{ r.gc }}</span></sc-if><span>{{ r.sgTxt }}</span>
@@ -372,8 +372,8 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
               <div style="background:#fff;border:1px solid #E3E0DA;border-radius:2px;overflow:hidden">
                 <div style="padding:7px 14px;font-family:'Barlow Condensed';font-size:14px;font-weight:600;letter-spacing:0.12em;background:{{ g.head }};color:{{ g.headFg }}">{{ g.tag }} · {{ g.time }}</div>
                 <sc-for list="{{ g.sides }}" as="s" hint-placeholder-count="2">
-                  <div style="display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;min-height:48px;border-top:1px solid #EFEDE8">
-                    <span style="width:12px;height:12px;border:1.5px solid #111;background:{{ s.color }}"></span>
+                  <div style="display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;min-height:48px;border-top:1px solid #EFEDE8">
+                    <span style="width:30px;height:30px;flex-shrink:0;display:grid;place-items:center"><sc-if value="{{ s.hasCrest }}" hint-placeholder-val="{{ true }}"><img src="{{ s.crest }}" alt="" style="width:30px;height:30px;object-fit:contain"></sc-if><sc-if value="{{ s.noCrest }}" hint-placeholder-val="{{ false }}"><span style="width:12px;height:12px;border:1.5px solid #111;background:{{ s.color }}"></span></sc-if></span>
                     <span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:600;line-height:1.2;text-wrap:pretty;opacity:{{ s.op }}">{{ s.name }}</span><span style="font-size:12px;color:#8A867E">{{ s.sub }}</span></span>
                     <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px">{{ s.score }}</span>
                   </div>
@@ -442,7 +442,7 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
         <sc-for list="{{ simTable }}" as="r" hint-placeholder-count="7">
           <div style="display:grid;grid-template-columns:{{ tCols }};gap:4px;padding:8px 10px;min-height:48px;align-items:center;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;border-top:1px solid #EFEDE8;background:{{ r.rowBg }}">
             <span style="justify-self:center;width:26px;height:26px;border-radius:2px;display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:700;font-size:16px;background:{{ r.posBg }};color:{{ r.posFg }}">{{ r.pos }}</span>
-            <span style="display:flex;align-items:center;gap:10px;text-align:left;min-width:0"><span style="width:12px;height:12px;flex-shrink:0;border:1.5px solid #111;background:{{ r.color }}"></span><span style="font-weight:600;font-size:15px">{{ r.name }}</span></span>
+            <span style="display:flex;align-items:center;gap:10px;text-align:left;min-width:0"><span style="width:28px;height:28px;flex-shrink:0;display:grid;place-items:center"><sc-if value="{{ r.hasCrest }}" hint-placeholder-val="{{ true }}"><img src="{{ r.crest }}" alt="" style="width:28px;height:28px;object-fit:contain"></sc-if><sc-if value="{{ r.noCrest }}" hint-placeholder-val="{{ false }}"><span style="width:12px;height:12px;border:1.5px solid #111;background:{{ r.color }}"></span></sc-if></span><span style="font-weight:600;font-size:15px">{{ r.name }}</span></span>
             <span>{{ r.j }}</span><span>{{ r.v }}</span><span>{{ r.e }}</span><span>{{ r.d }}</span><sc-if value="{{ desktop }}" hint-placeholder-val="{{ false }}"><span>{{ r.gp }}</span><span>{{ r.gc }}</span></sc-if><span>{{ r.sgTxt }}</span>
             <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px">{{ r.pts }}</span>
           </div>
@@ -1044,7 +1044,7 @@ class Component extends DCLogic {
       simAwards,simRatings,simNoRatings:!simRatings.length,
       simChamp:!!fi.win,simChampName:fi.win?TEAMS[fi.win].name:'',simChampColor:fi.win?TEAMS[fi.win].color:'transparent',
       simReset:()=>{if(confirm('Zerar toda a simulação?'))save({});},
-      simTable:list.map((r,i)=>({...TEAMS[r.k],...r,rowBg:MY&&MY.k===r.k?'#FBF3D6':'transparent',pos:i+1,sgTxt:(r.sg>0?'+':'')+r.sg,posBg:i<2?RED:i<6?GOLD:'#E3E0DA',posFg:i<2?WHITE:i<6?BLACK:'#6B6862'}))};
+      simTable:list.map((r,i)=>({...TEAMS[r.k],...r,crest:CREST[r.k]||'',hasCrest:!!CREST[r.k],noCrest:!CREST[r.k],rowBg:MY&&MY.k===r.k?'#FBF3D6':'transparent',pos:i+1,sgTxt:(r.sg>0?'+':'')+r.sg,posBg:i<2?RED:i<6?GOLD:'#E3E0DA',posFg:i<2?WHITE:i<6?BLACK:'#6B6862'}))};
   }
   upd(id,fn){const cur=this.state.sc[id]||{};const nx=fn({...cur,goals:[...(cur.goals||[])]});
     this.setState(s=>({sc:{...s.sc,[id]:nx}}));
@@ -1077,8 +1077,8 @@ class Component extends DCLogic {
     return keys.flatMap(k=>this._rank(by[k],mini));
   }
   side(code,sub){
-    if(code&&TEAMS[code])return {name:TEAMS[code].name,color:TEAMS[code].color,sub,op:1};
-    return {name:sub,color:'transparent',sub:'',op:0.55};
+    if(code&&TEAMS[code])return {name:TEAMS[code].name,color:TEAMS[code].color,crest:CREST[code]||'',hasCrest:!!CREST[code],noCrest:!CREST[code],sub,op:1};
+    return {name:sub,color:'transparent',crest:'',hasCrest:false,noCrest:true,sub:'',op:0.55};
   }
   winner(id,h,a){const r=this.res(id);if(!h||!a||!r.done)return null;
     if(r.h!==r.a)return r.h>r.a?h:a;if(r.ph==null||r.pa==null||r.ph===r.pa)return null;return r.ph>r.pa?h:a;}
@@ -1179,7 +1179,7 @@ class Component extends DCLogic {
       days:[{label:'Dia 1 · Qua 13/01',sub:'Rodadas 1 a 5',rounds:ROUNDS.filter(r=>r.day===1).map(gRound)},
             {label:'Dia 2 · Qui 14/01',sub:'Rodadas 6 e 7 + mata-mata',rounds:[...ROUNDS.filter(r=>r.day===2).map(gRound),...koRounds]}],
       playedTxt:played+' de 21 jogos disputados',
-      table:list.map((r,i)=>({...TEAMS[r.k],...r,pos:i+1,sgTxt:(r.sg>0?'+':'')+r.sg,
+      table:list.map((r,i)=>({...TEAMS[r.k],...r,crest:CREST[r.k]||'',hasCrest:!!CREST[r.k],noCrest:!CREST[r.k],pos:i+1,sgTxt:(r.sg>0?'+':'')+r.sg,
         posBg:i<2?RED:i<6?GOLD:'#E3E0DA',posFg:i<2?WHITE:i<6?BLACK:'#6B6862'})),
       bracketNote:played===21?'Classificação final':known?'Projeção pela classificação atual':'Aguardando fase de grupos',
       bracket:[{label:'Quartas de final',games:KO.slice(0,2).map(g=>bGame(g,BLACK,WHITE))},
