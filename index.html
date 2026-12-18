@@ -238,7 +238,7 @@ input:focus{outline:2px solid #C8102E;outline-offset:1px}
       <sc-for list="{{ teams }}" as="t" hint-placeholder-count="7">
         <div style="background:#fff;border:1px solid #E3E0DA;border-radius:2px;display:flex;flex-direction:column">
           <div style="display:flex;align-items:center;gap:14px;padding:14px 18px">
-            <sc-if value="{{ t.hasCrest }}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="{{ t.crestLbl }}" style="width:72px;height:72px;flex-shrink:0;background:{{ t.crestBg }}"></span></sc-if>
+            <sc-if value="{{ t.hasCrest }}" hint-placeholder-val="{{ true }}"><img src="{{ t.crest }}" alt="{{ t.crestLbl }}" style="width:72px;height:72px;flex-shrink:0;object-fit:contain"></sc-if>
             <sc-if value="{{ t.noCrest }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:72px;height:72px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:{{ t.color }};border:3px solid #C9A227;color:#fff;font-family:'Barlow Condensed';font-weight:800;font-size:28px">{{ t.ini }}</span></sc-if>
             <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
               <span style="font-family:'Barlow Condensed';font-weight:700;font-size:23px;line-height:1.05;text-transform:uppercase">{{ t.name }}</span>
@@ -1175,7 +1175,7 @@ class Component extends DCLogic {
       }),
       poteScale:[0,1,2,3,4,5].map(i=>({n:String(i+1),bg:i===0?GOLD:i===5?'#0A0A0A':'rgba(200,16,46,'+(1-(i-1)*0.18)+')',fg:i===0?BLACK:WHITE})),
       posLegend:[['GOL','Goleiro'],['ZAG','Zagueiro'],['ALA','Ala'],['MEIA','Meia'],['ATA','Atacante']].map(([code,label])=>({code,label,...POS[code]})),
-      teams:Object.entries(TEAMS).map(([k,t])=>({name:t.name,color:t.color,cor:t.cor||'',ini:t.ini||'',hasCrest:!!CREST[k],noCrest:!CREST[k],crestBg:CREST[k]?"url('"+CREST[k]+"') center/contain no-repeat":'none',crestLbl:'Escudo do '+t.name,form:FORM[k].f+' · '+FORM[k].st,gk:t.p[6],rows:[...FORM[k].rows].reverse().map(r=>({ps:r.map(n=>({n}))})),players:t.p.map((n,i)=>({name:n,pote:i===6?'GOL':i+1,bg:potColor(i)[0],fg:potColor(i)[1]}))})),
+      teams:Object.entries(TEAMS).map(([k,t])=>({name:t.name,color:t.color,cor:t.cor||'',ini:t.ini||'',hasCrest:!!CREST[k],noCrest:!CREST[k],crest:CREST[k]||'',crestLbl:'Escudo do '+t.name,form:FORM[k].f+' · '+FORM[k].st,gk:t.p[6],rows:[...FORM[k].rows].reverse().map(r=>({ps:r.map(n=>({n}))})),players:t.p.map((n,i)=>({name:n,pote:i===6?'GOL':i+1,bg:potColor(i)[0],fg:potColor(i)[1]}))})),
       days:[{label:'Dia 1 · Qua 13/01',sub:'Rodadas 1 a 5',rounds:ROUNDS.filter(r=>r.day===1).map(gRound)},
             {label:'Dia 2 · Qui 14/01',sub:'Rodadas 6 e 7 + mata-mata',rounds:[...ROUNDS.filter(r=>r.day===2).map(gRound),...koRounds]}],
       playedTxt:played+' de 21 jogos disputados',
